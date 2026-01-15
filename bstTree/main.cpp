@@ -52,63 +52,15 @@ void BstTree::deleteNode(Node* curr)
 
 int BstTree::bstInsert(int _val)
 {
-	if (1 == bstSearch(_val)) {
-		return 0;
-	}
-
-	Node* mynode = new Node();
-	mynode->val = _val;
-	mynode->left = NULL;
-	mynode->right = NULL;
-
-	if (root == NULL) {
-		root = mynode;
-		return 1;
-	}
-
-	Node* curr = root;
-	Node* up = NULL;
-
-	while (curr != NULL) {
-		up = curr;
-		if (_val == curr->val) {
-			delete mynode;
-			return 0;
-		}
-		else if (_val < curr->val) {
-			curr = curr->left;
-		}
-		else {
-			curr = curr->right;
-		}
-	}
-	if (_val < up->val) {
-		up->left = mynode;
-	}
-	else {
-		up->right = mynode;
-	}
+	/* write all the necessary code here */
 	return 1;
 }
 
 
 int BstTree::bstSearch(int _val)
 {
-	Node* curr = root;
-	while (curr != NULL) {
-		if (curr->val == _val) {
-			return 1;
-		}
-		else if (_val < curr->val) {
-			curr = curr->left;
-		}
-		else {
-			curr = curr->right;
-		}
-	}
-
-	return 0;
-
+	/* write all the necessary code here */
+	return 1;
 }
 
 
@@ -120,11 +72,7 @@ void BstTree::preOrderSeq()
 
 void BstTree::preOrder(Node* curr)
 {
-	if (curr != NULL) {
-		cout << curr->val << " ";
-		preOrder(curr->left);
-		preOrder(curr->right);
-	}
+	/* write all the necessary code here */
 }
 
 void BstTree::inOrderSeq()
@@ -134,12 +82,7 @@ void BstTree::inOrderSeq()
 
 void BstTree::inOrder(Node* curr)
 {
-	if (curr != NULL) {
-		inOrder(curr->left);
-		cout << curr->val << " ";
-		inOrder(curr->right);
-	}
-
+	/* write all the necessary code here */
 }
 
 void BstTree::postOrderSeq()
@@ -149,11 +92,7 @@ void BstTree::postOrderSeq()
 
 void BstTree::postOrder(Node* curr)
 {
-	if (curr != NULL) {
-		postOrder(curr->left);
-		postOrder(curr->right);
-		cout << curr->val << " ";
-	}
+	/* write all the necessary code here */
 }
 
 
@@ -197,6 +136,8 @@ int main()
 		}
 		z--;
 	}
-	return 0;
 }
+
+
+
 
