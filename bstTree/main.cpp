@@ -1,202 +1,121 @@
-#include <iostream>
-#include <string>
-#include <sstream>
+#define _CRT_SECURE_NO_WARNINGS
 
-using namespace std;
+#include <cstdio>
+#include <cstring>
 
-class Node
-{
-public:
-	Node* left;
-	Node* right;
-	int val;
+
+struct Node {
+    int val;
+    Node* left;
+    Node* right;
 };
 
-
-class BstTree
-{
+class BstTree {
 public:
-	Node* root;
-	BstTree()
-	{
-		root = NULL;
-	};
-	void inOrderSeq();
-	void postOrderSeq();
-	void preOrderSeq();
-	int bstInsert(int _val); // inserts _val to bstTree; returns 1 is _val is added (which may happen only when _val is not in bstTree) and 0 otherwise
-	int bstSearch(int _val); // returns 1 if _val is in the bstTree and 0 otherwise
-	~BstTree();
-private:
-	void inOrder(Node*);
-	void postOrder(Node*);
-	void preOrder(Node*);
-	void deleteNode(Node*);
+    Node* root;
+
+    BstTree() : root(NULL) {}
+
+    int bstInsert(int val) {
+        if (root == NULL) {
+            root = new Node{ val, NULL, NULL };
+            return 1;
+        }
+
+        Node* curr = root;
+        Node* parent = NULL;
+
+        while (curr != NULL) {
+            parent = curr;
+            if (val == curr->val)
+                return 0;
+            else if (val < curr->val)
+                curr = curr->left;
+            else
+                curr = curr->right;
+        }
+
+        Node* node = new Node{ val, NULL, NULL };
+        if (val < parent->val)
+            parent->left = node;
+        else
+            parent->right = node;
+
+        return 1;
+    }
+
+    int bstSearch(int val) {
+        Node* curr = root;
+        while (curr != NULL) {
+            if (curr->val == val)
+                return 1;
+            else if (val < curr->val)
+                curr = curr->left;
+            else
+                curr = curr->right;
+        }
+        return 0;
+    }
+
+    void preorder(Node* n) {
+        if (!n) return;
+        printf("%d ", n->val);
+        preorder(n->left);
+        preorder(n->right);
+    }
+
+    void inorder(Node* n) {
+        if (!n) return;
+        inorder(n->left);
+        printf("%d ", n->val);
+        inorder(n->right);
+    }
+
+    void postorder(Node* n) {
+        if (!n) return;
+        postorder(n->left);
+        postorder(n->right);
+        printf("%d ", n->val);
+    }
+
+    void preOrderSeq() { preorder(root);  printf("\n"); }
+    void inOrderSeq() { inorder(root);   printf("\n"); }
+    void postOrderSeq() { postorder(root); printf("\n"); }
 };
 
-BstTree::~BstTree()
-{
-	deleteNode(root);
+int main() {
+    int z;
+    scanf("%d", &z);
+
+    while (z--) {
+        int n;
+        scanf("%d", &n);
+
+        BstTree tree;
+        char cmd[12];
+        int val;
+
+        for (int i = 0; i < n; i++) {
+            scanf("%s", cmd);
+
+            if (strcmp(cmd, "INSERT") == 0) {
+                scanf("%d", &val);
+                printf("%d\n", tree.bstInsert(val));
+            }
+            else if (strcmp(cmd, "SEARCH") == 0) {
+                scanf("%d", &val);
+                printf("%d\n", tree.bstSearch(val));
+            }
+            else if (strcmp(cmd, "PREORDER") == 0) {
+                tree.preOrderSeq();
+            }
+            else if (strcmp(cmd, "INORDER") == 0) {
+                tree.inOrderSeq();
+            }
+            else if (strcmp(cmd, "POSTORDER") == 0) {
+                tree.postOrderSeq();
+            }
+        }
+    }
+    return 0;
 }
-
-void BstTree::deleteNode(Node* curr)
-{
-	if (curr != NULL)
-	{
-		deleteNode(curr->left);
-		deleteNode(curr->right);
-		//cout << "Usuwanie noda z kluczem:" << curr ->val << "\n" ;
-		delete curr;
-	}
-}
-
-int BstTree::bstInsert(int _val)
-{
-	if (1 == bstSearch(_val)) {
-		return 0;
-	}
-
-	Node* mynode = new Node();
-	mynode->val = _val;
-	mynode->left = NULL;
-	mynode->right = NULL;
-
-	if (root == NULL) {
-		root = mynode;
-		return 1;
-	}
-
-	Node* curr = root;
-	Node* up = NULL;
-
-	while (curr != NULL) {
-		up = curr;
-		if (_val == curr->val) {
-			delete mynode;
-			return 0;
-		}
-		else if (_val < curr->val) {
-			curr = curr->left;
-		}
-		else {
-			curr = curr->right;
-		}
-	}
-	if (_val < up->val) {
-		up->left = mynode;
-	}
-	else {
-		up->right = mynode;
-	}
-	return 1;
-}
-
-
-int BstTree::bstSearch(int _val)
-{
-	Node* curr = root;
-	while (curr != NULL) {
-		if (curr->val == _val) {
-			return 1;
-		}
-		else if (_val < curr->val) {
-			curr = curr->left;
-		}
-		else {
-			curr = curr->right;
-		}
-	}
-
-	return 0;
-
-}
-
-
-
-void BstTree::preOrderSeq()
-{
-	preOrder(root);
-}
-
-void BstTree::preOrder(Node* curr)
-{
-	if (curr != NULL) {
-		cout << curr->val << " ";
-		preOrder(curr->left);
-		preOrder(curr->right);
-	}
-}
-
-void BstTree::inOrderSeq()
-{
-	inOrder(root);
-}
-
-void BstTree::inOrder(Node* curr)
-{
-	if (curr != NULL) {
-		inOrder(curr->left);
-		cout << curr->val << " ";
-		inOrder(curr->right);
-	}
-
-}
-
-void BstTree::postOrderSeq()
-{
-	postOrder(root);
-}
-
-void BstTree::postOrder(Node* curr)
-{
-	if (curr != NULL) {
-		postOrder(curr->left);
-		postOrder(curr->right);
-		cout << curr->val << " ";
-	}
-}
-
-
-int main()
-{
-	int z, n;
-	string zstr, nstr;
-	getline(cin, zstr);
-	istringstream(zstr) >> z;
-	while (z)
-	{
-		getline(cin, nstr);
-		istringstream(nstr) >> n;
-		BstTree bstTree = BstTree();
-		for (int i = 0; i < n; i++)
-		{
-			string line;
-			getline(cin, line);
-			string instr;
-			int num;
-			istringstream(line) >> instr >> num;
-			if (instr == "INSERT")
-				cout << bstTree.bstInsert(num) << "\n";
-			else if (instr == "SEARCH")
-				cout << bstTree.bstSearch(num) << "\n";
-			else if (instr == "PREORDER")
-			{
-				bstTree.preOrderSeq();
-				cout << "\n";
-			}
-			else if (instr == "INORDER")
-			{
-				bstTree.inOrderSeq();
-				cout << "\n";
-			}
-			else if (instr == "POSTORDER")
-			{
-				bstTree.postOrderSeq();
-				cout << "\n";
-			}
-		}
-		z--;
-	}
-	return 0;
-}
-
